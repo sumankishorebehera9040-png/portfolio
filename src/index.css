@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Silkscreen', ui-monospace, monospace;
+    --font-mono: 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #060A0F;
+    color: #E8F1F8;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  h3, h4, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Retro CRT scanline overlay — crisp phosphor horizontal lines without hurting readability */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.34) 3px,
+    rgba(0, 0, 0, 0.34) 4px
+  );
+}
+
+/* Subtle CRT phosphor curvature vignette */
+.crt-vignette {
+  background: radial-gradient(
+    circle at 50% 45%,
+    transparent 58%,
+    rgba(2, 5, 9, 0.68) 100%
+  );
+}
+
+/* Retro Workstation Window Frame with crisp 2px border, inner bevel, and hard pixel shadow */
+.retro-window {
+  border: 2px solid #263B56;
+  background-color: #0B121C;
+  box-shadow:
+    inset 1px 1px 0 rgba(56, 189, 248, 0.14),
+    4px 4px 0 #020407;
+}
+
+.retro-window-hover {
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.retro-window-hover:hover {
+  border-color: #39FF88;
+  box-shadow:
+    inset 1px 1px 0 rgba(57, 255, 136, 0.22),
+    6px 6px 0 #020407;
+}
+
+/* Tactile Retro Pixel Button */
+.retro-btn {
+  border: 2px solid currentColor;
+  box-shadow: 3px 3px 0 #020407;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.retro-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #020407;
+}
+
+.retro-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #020407;
+}
+
+/* Phosphor text glow utility (kept restrained for WCAG legibility) */
+.phosphor-glow {
+  text-shadow: 0 0 12px rgba(57, 255, 136, 0.28);
+}
+
+.amber-glow {
+  text-shadow: 0 0 10px rgba(255, 176, 0, 0.25);
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cursor-blink {
+    animation: none;
+    opacity: 1;
+  }
+  .crt-scanlines {
+    display: none;
+  }
+}
+
+/* Retro workstation scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060A0F;
+  border-left: 1px solid #1E2D42;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263B56;
+  border: 2px solid #060A0F;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #39FF88;
+}
+
+/* Print / Save-as-PDF styling for Resume modal */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
